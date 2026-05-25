@@ -46,10 +46,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const cursor = document.getElementById('cursor');
   const spotlight = document.getElementById('spotlight');
   
-  // Detect if touch is supported
-  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  // Detect if the device has a mouse/fine pointer (Desktop/Laptop)
+  const isDesktop = window.matchMedia('(pointer: fine)').matches;
   
-  if (isTouchDevice) {
+  if (!isDesktop) {
     // Hide custom cursor and restore standard cursor
     if (cursor) cursor.style.display = 'none';
     if (spotlight) spotlight.style.display = 'none';

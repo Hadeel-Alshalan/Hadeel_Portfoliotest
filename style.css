@@ -146,8 +146,8 @@ h1, h2, h3, h4 {
 }
 
 .section-title {
-  font-size: 3rem;
-  margin-bottom: 3rem;
+  font-size: 2.2rem;
+  margin-bottom: 2rem;
   text-align: center;
   text-shadow: 0 0 15px rgba(255,255,255,0.3);
 }
@@ -165,7 +165,7 @@ h1, h2, h3, h4 {
 }
 
 section {
-  padding: 8rem 0;
+  padding: 5rem 0;
   position: relative;
   z-index: 2;
 }
@@ -274,52 +274,53 @@ section {
 }
 
 .main-title {
-  font-size: 5rem;
-  margin-bottom: 1rem;
+  font-size: 3.8rem;
+  margin-bottom: 0.8rem;
   text-shadow: 0 0 20px rgba(255,255,255,0.2);
 }
 
 .role {
   font-family: var(--font-body);
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   font-weight: 300;
   letter-spacing: 2px;
   color: var(--accent-cyan);
-  margin-bottom: 2rem;
+  margin-bottom: 1.2rem;
   text-transform: uppercase;
   text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
 }
 
 .slogan {
-  font-size: 1.1rem;
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.7;
   color: var(--text-muted);
-  margin-bottom: 3rem;
-  max-width: 80%;
+  margin-bottom: 1.8rem;
+  max-width: 85%;
 }
 
 /* About Section */
 .about-container {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 4rem;
+  gap: 2.5rem;
   align-items: center;
 }
 
 .about-text {
-  font-size: 1.3rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.7;
   color: var(--text-muted);
   text-align: left;
 }
 
 .about-content .section-title {
   text-align: left;
+  margin-bottom: 1.5rem;
 }
 
 .about-image-wrapper {
   padding: 0;
-  height: 400px;
+  height: 340px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -340,23 +341,24 @@ section {
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  padding: 2rem 0;
+  gap: 1.5rem;
+  padding: 1rem 0;
 }
 
 .bento-icon {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
 }
 
 .bento-card h3 {
-  font-size: 1.8rem;
-  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
   text-shadow: 0 0 5px rgba(255,255,255,0.2);
 }
 
 .bento-card p {
   color: var(--text-muted);
-  line-height: 1.6;
+  line-height: 1.5;
+  font-size: 0.9rem;
 }
 
 /* Journey Timeline */
