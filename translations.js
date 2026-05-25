@@ -33,7 +33,7 @@ export const translations = {
     // Journey
     journey_title: "The Journey",
     edu_title: "Bachelor of Computer Science",
-    edu_sub: "Northern Border University (2020 &ndash; 2025)",
+    edu_sub: "Northern Border University (2022 &ndash; 2025)",
     edu_p1: "Second Honors | GPA: 4.70/5",
     edu_p2: "Gained a comprehensive foundation in computer science, algorithms, and software development, setting the stage for advanced AI studies.",
     exp_title: "Generative AI Program",
@@ -99,7 +99,7 @@ export const translations = {
     // Journey
     journey_title: "الرحلة الأكاديمية والمهنية",
     edu_title: "بكالوريوس علوم الحاسب",
-    edu_sub: "جامعة الحدود الشمالية (2020 &ndash; 2025)",
+    edu_sub: "جامعة الحدود الشمالية (2022 &ndash; 2025)",
     edu_p1: "مرتبة الشرف الثانية | المعدل: 4.70 من 5",
     edu_p2: "اكتسبت أساساً شاملاً في علوم الحاسب والخوارزميات وتطوير البرمجيات، مما مهد الطريق لدراسات متقدمة في الذكاء الاصطناعي.",
     exp_title: "برنامج الذكاء الاصطناعي التوليدي",
