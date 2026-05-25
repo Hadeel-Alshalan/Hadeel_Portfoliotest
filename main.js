@@ -10,80 +10,122 @@ createIcons({ icons });
 gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Mobile Menu Toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  const navItems = document.querySelectorAll('.nav-links a');
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    });
+
+    // Close menu when a link is clicked
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        document.body.classList.remove('menu-open');
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('active') && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+        document.body.classList.remove('menu-open');
+      }
+    });
+  }
+
   // Cursor Elements
   const cursor = document.getElementById('cursor');
   const spotlight = document.getElementById('spotlight');
   
-  // Initialize Neon Trail
-  const trails = [];
-  const trailCount = 12;
-  for (let i = 0; i < trailCount; i++) {
-    const div = document.createElement('div');
-    div.classList.add('cursor-trail');
-    document.body.appendChild(div);
-    trails.push({ element: div, x: window.innerWidth / 2, y: window.innerHeight / 2 });
-  }
-
-  const magneticLinks = document.querySelectorAll('.magnetic-link, .magnetic-card');
-
-  // Mouse move handler
-  let mouseX = 0;
-  let mouseY = 0;
-  let cursorX = 0;
-  let cursorY = 0;
+  // Detect if touch is supported
+  const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
   
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    
-    if(spotlight) {
-      spotlight.style.background = `radial-gradient(circle 400px at ${mouseX}px ${mouseY}px, rgba(0, 255, 255, 0.05), transparent 100%)`;
+  if (isTouchDevice) {
+    // Hide custom cursor and restore standard cursor
+    if (cursor) cursor.style.display = 'none';
+    if (spotlight) spotlight.style.display = 'none';
+    document.documentElement.style.cursor = 'auto';
+  } else {
+    // Initialize Neon Trail (only on Desktop)
+    const trails = [];
+    const trailCount = 12;
+    for (let i = 0; i < trailCount; i++) {
+      const div = document.createElement('div');
+      div.classList.add('cursor-trail');
+      document.body.appendChild(div);
+      trails.push({ element: div, x: window.innerWidth / 2, y: window.innerHeight / 2 });
     }
-  });
 
-  gsap.ticker.add(() => {
-    // Lerp cursor
-    cursorX += (mouseX - cursorX) * 0.15;
-    cursorY += (mouseY - cursorY) * 0.15;
-    
-    if(cursor) {
-      cursor.style.left = `${cursorX}px`;
-      cursor.style.top = `${cursorY}px`;
-    }
-    
-    // Update Neon Trail
-    let tx = mouseX;
-    let ty = mouseY;
-    trails.forEach((trail, index) => {
-      trail.x += (tx - trail.x) * 0.3;
-      trail.y += (ty - trail.y) * 0.3;
-      trail.element.style.left = `${trail.x}px`;
-      trail.element.style.top = `${trail.y}px`;
-      trail.element.style.opacity = (1 - (index / trailCount)) * 0.8;
-      trail.element.style.transform = `translate(-50%, -50%) scale(${1 - (index / trailCount)})`;
-      tx = trail.x;
-      ty = trail.y;
-    });
-  });
+    const magneticLinks = document.querySelectorAll('.magnetic-link, .magnetic-card');
 
-  // Magnetic Effect for Buttons and Links
-  magneticLinks.forEach(link => {
-    link.addEventListener('mouseenter', () => {
-      if(cursor) cursor.classList.add('active');
-    });
+    // Mouse move handler
+    let mouseX = 0;
+    let mouseY = 0;
+    let cursorX = 0;
+    let cursorY = 0;
     
-    link.addEventListener('mouseleave', () => {
-      if(cursor) cursor.classList.remove('active');
-      gsap.to(link, { x: 0, y: 0, duration: 0.3 });
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      
+      if(spotlight) {
+        spotlight.style.background = `radial-gradient(circle 400px at ${mouseX}px ${mouseY}px, rgba(0, 255, 255, 0.05), transparent 100%)`;
+      }
     });
 
-    link.addEventListener('mousemove', (e) => {
-      const rect = link.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      gsap.to(link, { x: x * 0.2, y: y * 0.2, duration: 0.3 });
+    gsap.ticker.add(() => {
+      // Lerp cursor
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+      
+      if(cursor) {
+        cursor.style.left = `${cursorX}px`;
+        cursor.style.top = `${cursorY}px`;
+      }
+      
+      // Update Neon Trail
+      let tx = mouseX;
+      let ty = mouseY;
+      trails.forEach((trail, index) => {
+        trail.x += (tx - trail.x) * 0.3;
+        trail.y += (ty - trail.y) * 0.3;
+        trail.element.style.left = `${trail.x}px`;
+        trail.element.style.top = `${trail.y}px`;
+        trail.element.style.opacity = (1 - (index / trailCount)) * 0.8;
+        trail.element.style.transform = `translate(-50%, -50%) scale(${1 - (index / trailCount)})`;
+        tx = trail.x;
+        ty = trail.y;
+      });
     });
-  });
+
+    // Magnetic Effect for Buttons and Links (only on Desktop)
+    magneticLinks.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        if(cursor) cursor.classList.add('active');
+      });
+      
+      link.addEventListener('mouseleave', () => {
+        if(cursor) cursor.classList.remove('active');
+        gsap.to(link, { x: 0, y: 0, duration: 0.3 });
+      });
+
+      link.addEventListener('mousemove', (e) => {
+        const rect = link.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(link, { x: x * 0.2, y: y * 0.2, duration: 0.3 });
+      });
+    });
+  }
 
   // --- Scroll Animations with GSAP ---
 

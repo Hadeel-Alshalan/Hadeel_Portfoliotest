@@ -64,6 +64,21 @@ document.addEventListener('mousemove', (event) => {
   mouseY = (event.clientY - windowHalfY) * 0.001;
 });
 
+// Touch interaction for parallax effect on mobile
+document.addEventListener('touchstart', (event) => {
+  if (event.touches.length === 1) {
+    mouseX = (event.touches[0].clientX - windowHalfX) * 0.001;
+    mouseY = (event.touches[0].clientY - windowHalfY) * 0.001;
+  }
+}, { passive: true });
+
+document.addEventListener('touchmove', (event) => {
+  if (event.touches.length === 1) {
+    mouseX = (event.touches[0].clientX - windowHalfX) * 0.001;
+    mouseY = (event.touches[0].clientY - windowHalfY) * 0.001;
+  }
+}, { passive: true });
+
 // --- Animation Loop ---
 function animate() {
   requestAnimationFrame(animate);
